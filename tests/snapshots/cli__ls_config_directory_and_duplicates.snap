@@ -1,0 +1,23 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "-c"
+    - conf.d/01-first.toml
+    - "-c"
+    - conf.d
+    - ls
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: true
+exit_code: 0
+----- stdout -----
+https://github.com/example/alpha => mirrors/first/example/alpha
+
+----- stderr -----
+[TIMESTAMP WARN  git_collage::config] Duplicate config file: conf.d/01-first.toml
+[TIMESTAMP WARN  git_collage::config] Skipping file: conf.d/ignored.txt

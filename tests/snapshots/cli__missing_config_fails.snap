@@ -1,0 +1,20 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "-c"
+    - nonexistent.toml
+    - ls
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: false
+exit_code: 1
+----- stdout -----
+
+----- stderr -----
+[TIMESTAMP WARN  git_collage::config] Path does not exist: nonexistent.toml
+Error: No configuration files found

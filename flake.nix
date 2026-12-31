@@ -19,6 +19,9 @@
 
         # Rust dependency linting
         cargo-deny
+
+        # Snapshot testing
+        cargo-insta
       ];
     };
   };

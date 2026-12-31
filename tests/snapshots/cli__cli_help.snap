@@ -1,0 +1,31 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "--help"
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: true
+exit_code: 0
+----- stdout -----
+A tool for selectively mirroring Git repositories
+
+Usage: git-collage [OPTIONS] <COMMAND>
+
+Commands:
+  ls      List repositories that will be mirrored and their local destinations
+  mirror  Update local mirrors
+  gc      Run `git gc` on local mirrors
+  stale   Identify stale/unmanaged local mirrors
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -c, --config <FILE|DIR>  Path to configuration file(s) or directory containing .toml files. Can be specified multiple times to include multiple files or directories
+  -h, --help               Print help
+  -V, --version            Print version
+
+----- stderr -----

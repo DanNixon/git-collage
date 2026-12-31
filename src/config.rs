@@ -17,9 +17,9 @@ fn get_config_paths(paths: &[PathBuf]) -> Result<Vec<PathBuf>> {
 
     for path in paths {
         if path.is_dir() {
-            let entries = fs::read_dir(path)?;
+            let mut entries = fs::read_dir(path)?.collect::<Result<Vec<_>, _>>()?;
+            entries.sort_by_key(|e| e.path());
             for entry in entries {
-                let entry = entry?;
                 let entry_path = entry.path();
                 if entry_path.is_file() {
                     if entry_path.extension().is_some_and(|ext| ext == "toml") {
