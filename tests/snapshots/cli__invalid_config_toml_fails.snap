@@ -1,0 +1,29 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "-c"
+    - bad.toml
+    - ls
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: false
+exit_code: 1
+----- stdout -----
+
+----- stderr -----
+[TIMESTAMP ERROR git_collage::config] Failed to parse config file bad.toml: TOML parse error at line 1, column 27
+      |
+    1 | not_valid_toml = [unclosed
+      |                           ^
+    unclosed array, expected `]`
+    
+Error: Failed to parse config file bad.toml: TOML parse error at line 1, column 27
+  |
+1 | not_valid_toml = [unclosed
+  |                           ^
+unclosed array, expected `]`

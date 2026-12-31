@@ -47,43 +47,51 @@ impl fmt::Display for CommandError {
 
 impl Command {
     pub(crate) fn run(&self, mappings: Vec<Result<RepositoryMapping>>) -> Result<()> {
-        let (s, r) = unbounded::<CommandResult>();
-
-        thread::spawn(move || {
-            loop {
-                select! {
-                    recv(r) -> s => {
-                        match s {
-                            Ok(s) => {
-                                match s {
-                                    Ok(s) => log::info!("{}", s),
-                                    Err(e) => log::error!("{}", e),
-                                }
-                            }
-                            Err(_) => {
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
         if mappings.iter().any(|m| m.is_err()) {
             for e in mappings.into_iter().flat_map(|m| m.err()) {
                 log::error!("{}", e);
             }
             Err(anyhow!("Configuration problems found"))
         } else {
+            let (s, r) = unbounded::<CommandResult>();
+
+            let log_thread = thread::spawn(move || {
+                loop {
+                    select! {
+                        recv(r) -> s => {
+                            match s {
+                                Ok(s) => {
+                                    match s {
+                                        Ok(s) => log::info!("{}", s),
+                                        Err(e) => log::error!("{}", e),
+                                    }
+                                }
+                                Err(_) => {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
             let mappings: Vec<RepositoryMapping> =
                 mappings.into_iter().flat_map(|m| m.ok()).collect();
 
             let result = match &self {
-                Command::ListRepositories => list::run(&mappings),
+                Command::ListRepositories => {
+                    drop(s);
+                    list::run(&mappings)
+                }
                 Command::Mirror => mirror::run(&mappings, s),
                 Command::GarbageCollect => garbage_collect::run(&mappings, s),
-                Command::IdentifyStale(args) => stale::run(&mappings, args),
+                Command::IdentifyStale(args) => {
+                    drop(s);
+                    stale::run(&mappings, args)
+                }
             };
+
+            log_thread.join().unwrap();
 
             match result {
                 Ok(()) => Ok(()),

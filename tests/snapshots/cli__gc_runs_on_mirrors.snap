@@ -1,0 +1,20 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "-c"
+    - config.toml
+    - gc
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: true
+exit_code: 0
+----- stdout -----
+
+----- stderr -----
+[TIMESTAMP INFO  git_collage::operation::garbage_collect] Processing: mirrors/project.git
+[TIMESTAMP INFO  git_collage::operation] OK: mirrors/project.git

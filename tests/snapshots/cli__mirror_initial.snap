@@ -1,0 +1,22 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "-c"
+    - config.toml
+    - mirror
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: true
+exit_code: 0
+----- stdout -----
+
+----- stderr -----
+[TIMESTAMP INFO  git_collage::operation::mirror] Processing: file://[TEMP_DIR]/upstream/project.git => mirrors/project.git
+[TIMESTAMP INFO  git_collage::operation] OK: file://[TEMP_DIR]/upstream/project.git => mirrors/project.git
+    [new] ab3393643b3fcef1701ae876809f06800efd5b92 [COMMIT_TIME] : refs/heads/main
+    [nop] ab3393643b3fcef1701ae876809f06800efd5b92 [COMMIT_TIME] : refs/tags/v1.0.0

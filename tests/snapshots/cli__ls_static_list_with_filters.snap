@@ -1,0 +1,20 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "-c"
+    - config.toml
+    - ls
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: true
+exit_code: 0
+----- stdout -----
+https://github.com/example/repo-one => mirrors/misc/custom-one.git
+https://github.com/example/repo-two => mirrors/misc/example/repo-two
+
+----- stderr -----

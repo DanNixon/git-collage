@@ -1,0 +1,23 @@
+---
+source: tests/cli.rs
+info:
+  program: git-collage
+  args:
+    - "-c"
+    - config.toml
+    - stale
+    - mirrors
+  env:
+    NO_COLOR: "1"
+    RAYON_NUM_THREADS: "1"
+    RUST_LOG: info
+---
+success: true
+exit_code: 0
+----- stdout -----
+mirrors/unmanaged.git
+
+----- stderr -----
+[TIMESTAMP INFO  git_collage::operation::stale] 2 repo(s) found locally
+[TIMESTAMP INFO  git_collage::operation::stale] 1 remote repo(s) in configuration
+[TIMESTAMP INFO  git_collage::operation::stale] 1 local repo(s) are not in configuration
